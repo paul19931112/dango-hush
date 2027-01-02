@@ -60,8 +60,9 @@ details{margin-top:8px}summary{font-weight:800;padding:8px 0}details ul{margin:0
 @media(orientation:portrait){.mm #feed{top:calc(182px + var(--st))}}
 @media(orientation:landscape){#mini{right:auto;left:calc(62px + var(--sl));top:calc(8px + var(--st))}}
 #minfo{margin-top:8px;font-size:14px;font-weight:700;color:#6d5644}
-#joy{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid #ffffffaa;background:#3a2a2055}
-#joy i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fffc}
+#joy{position:absolute;left:calc(12px + var(--sl));bottom:calc(12px + var(--sb));width:150px;height:150px;border-radius:50%;border:2px solid #ffffff88;background:#3a2a2040;pointer-events:none}
+#joy u{position:absolute;inset:33%;border-radius:50%;border:2px solid #ffffff77}#joy i{position:absolute;inset:36%;border-radius:50%;background:#fff9}#joy.on{background:#3a2a2066}#joy.on i{background:#fffd}
+.tc #hint{bottom:calc(170px + var(--sb))}@media(orientation:portrait){.tc #hint{bottom:calc(250px + var(--sb))}}
 #hint{position:absolute;left:calc(16px + var(--sl));bottom:calc(18px + var(--sb));background:#3a2a2099;border-radius:10px;padding:4px 10px;font-size:14px;max-width:44vw}
 #cross{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0006,inset 0 0 0 2px #0006}
 #blind{position:absolute;inset:0;background:#2b1f18;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:800;padding:20px}
@@ -109,7 +110,7 @@ details{margin-top:8px}summary{font-weight:800;padding:8px 0}details ul{margin:0
   <div id="cross" hidden></div>
   <div id="tags"></div>
   <div id="mini" hidden><canvas id="mc" width="256" height="176" aria-label="小地圖"></canvas><span id="mz"></span></div>
-  <div id="hint"></div><div id="joy" hidden><i></i></div>
+  <div id="hint"></div><div id="joy" hidden><u></u><i></i></div>
   <div id="shapes"></div>
   <div id="arrow" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 3l19 28-19-8-19 8z"/></svg></div>
   <div id="acts"><button class="rb sk" id="sniff"><b>聞香</b><span></span></button><button class="rb sk" id="pot"><b>敲鍋</b><span></span></button><button class="rb main" id="shoot">淋醬</button><button class="rb" id="brush">塗色</button><button class="rb sk" id="roll"><b>骰造型</b><span></span></button><button class="rb" id="turn">轉向</button><button class="rb" id="stick">貼牆</button><button class="rb" id="chirp">啾！</button><button class="rb" id="jump">跳</button></div>
@@ -129,7 +130,7 @@ details{margin-top:8px}summary{font-weight:800;padding:8px 0}details ul{margin:0
   <div id="over" hidden></div>
   <div id="feed"></div>
 </div>
-<div id="home" class="screen"><a id="hall" href="https://paul19931112.github.io/game-lobby/"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M12.5 3.5L6 10l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>遊戲大廳</a><div class="card">
+<div id="home" class="screen"><a id="hall" href="https://paul19931112.github.io/game-lobby/"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M12.5 3.5L6 10l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>遊戲大廳</a><small id="ver" style="position:absolute;right:calc(env(safe-area-inset-right) + 8px);bottom:4px;font-size:12px;opacity:.75;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none">v1.1</small><div class="card">
   <h1>糰子隱身術</h1><p class="sub">把自己塗成牆壁，躲過大湯勺。2–8 人連線。</p>
   <label for="name" style="font-size:14px;font-weight:800">你的名稱（會記住，所有遊戲共用）</label><input type="text" id="name" maxlength="8" placeholder="輸入名稱" autocomplete="off">
   <div id="rooms" style="margin-top:12px"></div>
@@ -292,7 +293,7 @@ Net.Mqtt=Mqtt;Net.BROKERS=BROKERS;window.Net=Net;
 (function(){
 'use strict';
 const TOP='paulplay1/rooms/',AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',BASE='https://paul19931112.github.io/';
-const GAMES={fair:['夜市派對','night-fair','#a8449a'],snow:['雪球大戰','snow-battle','#3a82c8'],racer:['夜市賽車','night-racer','#d8642a'],dango:['糰子隱身術','dango-hush','#3f9a62'],drop:['空降大亂鬥','sky-drop','#5a6ad0']};
+const GAMES={fair:['夜市派對','night-fair','#a8449a'],snow:['雪球大戰','snow-battle','#3a82c8'],racer:['夜市賽車','night-racer','#d8642a'],dango:['糰子隱身術','dango-hush','#3f9a62'],drop:['空降大亂鬥','sky-drop','#5a6ad0'],bomb:['爆破街區','boom-block','#c8503c']};
 const get=k=>{try{return localStorage.getItem(k)||'';}catch(e){return'';}},put=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const last=()=>{try{return sessionStorage.getItem('pg_last');}catch(e){return'';}},keep=c=>{try{sessionStorage.setItem('pg_last',c);}catch(e){}};
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
@@ -1699,6 +1700,11 @@ function pickAt(x,y){
 const shade=(c,d)=>{const f=x=>clamp(x+d,0,255);return f(c>>16&255)<<16|f(c>>8&255)<<8|f(c&255);};
 
 /* ===== 觸控 ===== */
+/* 搖桿固定在左下角，碰過螢幕或觸控裝置才顯示 */
+let touchy=matchMedia('(pointer:coarse)').matches||/[?&]touch=1/.test(location.search);
+const joyAt=()=>{const r=$('joy').getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,r:r.width/2};};
+function joyMove(q){const c=joyAt(),r=(c.r||75)*.7;let a=(q.x-c.x)/r,b=(q.y-c.y)/r;const l=Math.hypot(a,b);if(l>1){a/=l;b/=l;}inp.jx=Math.abs(a)<.12?0:a;inp.jy=Math.abs(b)<.12?0:-b;const j=$('joy');j.classList.add('on');j.lastChild.style.transform=`translate(${a*95}%,${b*95}%)`;}
+function joyOff(){joyId=null;inp.jx=inp.jy=0;const j=$('joy');j.classList.remove('on');j.lastChild.style.transform='';}
 const ptr={};let joyId=null,pinch=0,mid=null;
 const cv=$('c');
 /* 遊戲畫面上攔掉瀏覽器的長按選取／複製／放大鏡；輸入框例外 */
@@ -1720,19 +1726,19 @@ cv.addEventListener('pointerdown',e=>{
     if(tool==='copy'){q.m='copy';return;}if(tool==='pick'){q.m='pick';dropper(e);return;}if(tool==='turn')return;
     if(bodyHit(e.clientX,e.clientY)){saveUndo();lastPt=null;q.t=now;if(tool==='line'){q.m='line';q.sx=q.x;q.sy=q.y;flushPaint();q.base=V[ME].body.copy();lineTo(q);}else{q.m='paint';dab(q.x,q.y);}}
     return;}
-  if(e.pointerType!=='mouse'&&joyId===null&&e.clientX<W*.45){q.m='joy';joyId=e.pointerId;q.sx=q.x;q.sy=q.y;const j=$('joy');j.hidden=false;j.style.left=q.x+'px';j.style.top=q.y+'px';j.firstChild.style.transform='';$('hint').hidden=true;}
+  if(e.pointerType!=='mouse'){if(!touchy){touchy=true;ui();}const c=joyAt();if(c.r&&joyId===null&&Math.hypot(q.x-c.x,q.y-c.y)<c.r*1.35){q.m='joy';joyId=e.pointerId;$('hint').hidden=true;joyMove(q);}}
 });
 function dropper(e){const c=pickAt(e.clientX,e.clientY),d=$('drop');if(c==null)return;ptr[e.pointerId].c=c;d.hidden=false;d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.style.background=hex(c);}
 cv.addEventListener('pointermove',e=>{
   const q=ptr[e.pointerId];if(!q)return;const dx=e.clientX-q.x,dy=e.clientY-q.y;q.x=e.clientX;q.y=e.clientY;
-  if(q.m==='joy'){let a=(q.x-q.sx)/50,b=(q.y-q.sy)/50;const l=Math.hypot(a,b);if(l>1){a/=l;b/=l;}inp.jx=Math.abs(a)<.12?0:a;inp.jy=Math.abs(b)<.12?0:-b;$('joy').firstChild.style.transform=`translate(${a*42}px,${b*42}px)`;}
+  if(q.m==='joy')joyMove(q);
   else if(q.m==='look'){const s=painting?.007:.0052;my.cy-=dx*s;my.cp=clamp(my.cp+dy*s*(seeker()?1:1),seeker()||fpv()?-1.35:-.5,1.35);}
   else if(q.m==='paint'){const c=e.getCoalescedEvents?e.getCoalescedEvents():[];if(c.length>1)for(const p of c)dab(p.clientX,p.clientY);else dab(q.x,q.y);}else if(q.m==='line')lineTo(q);else if(q.m==='pick')dropper(e);
   else if(q.m==='pinch'){const a=Object.values(ptr);if(a.length>1){const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinch)zoom(pinch/d);pinch=d;const m=[(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2];if(mid){const s=2*Math.tan(cam.fov*Math.PI/360)*my.dist/H;pan[0]=clamp(pan[0]-(m[0]-mid[0])*s,-.7,.7);pan[1]=clamp(pan[1]+(m[1]-mid[1])*s,-.7,.7);}mid=m;}}
 });
-function dropPtr(){for(const k in ptr)delete ptr[k];joyId=null;inp.jx=inp.jy=0;pinch=0;mid=null;lastPt=null;$('joy').hidden=true;$('drop').hidden=true;}
+function dropPtr(){for(const k in ptr)delete ptr[k];joyOff();pinch=0;mid=null;lastPt=null;$('drop').hidden=true;}
 function up(e){const q=ptr[e.pointerId];if(!q)return;delete ptr[e.pointerId];
-  if(q.m==='joy'){joyId=null;inp.jx=inp.jy=0;$('joy').hidden=true;}
+  if(q.m==='joy')joyOff();
   if(q.m==='pick'){$('drop').hidden=true;if(q.c!=null&&e.type==='pointerup'){setColor(q.c,true);snd.pick();setTool('pen');}}
   if(q.m==='copy'&&painting&&e.type==='pointerup')copyAt(e.clientX,e.clientY);
   if(q.m==='line'&&painting){pend.push(...q.s);flushPaint();}pinch=0;mid=null;
@@ -1765,7 +1771,8 @@ function ui(){
   $('acts').hidden=painting||!run||(!s&&!h);$('shapes').hidden=painting||!run||!h||pm||rb;$('turn').hidden=!h||!pm;$('roll').hidden=!h||!pm||!(ph==='hide'?p.rl>0:ph==='seek'&&(S.opt.rs??15));rollUi();$('paint').hidden=$('zoom').hidden=!painting;if(painting)$('hud').style.setProperty('--ph',$('paint').offsetHeight+'px');
   $('brush').hidden=!h||pm;$('stick').hidden=!h||pm;$('viewB').hidden=!h||painting||!run;$('chirp').hidden=!h||ph!=='seek';$('shoot').hidden=!s;for(const q of SK)$(q.b).hidden=!s||!S.opt.skl||tr;$('stick').textContent=my.st?'離牆':'貼牆';$('jump').hidden=!!my.st;
   [...$('shapes').children].forEach((b,i)=>b.classList.toggle('on',i===my.sh));
-  $('hint').textContent=painting?'':rb&&!s&&!h?'你被拍到了，可以轉動畫面看大家躲在哪':h&&rb&&!my.st?'左側拖曳移動；可以「貼牆」，躲好後按「塗色」，停住不動臉就會藏起來':h&&pm?(ph==='hide'&&p.rl>0?'左側拖曳移動；不喜歡這個造型可以按「骰造型」':'左側拖曳移動，按「轉向」換方向；停住別動'):my.st?'左側搖桿：在牆上滑動':my.sh===5||seeker()?'左側拖曳移動，右側拖曳看四周':'會維持這個造型；再按一次同樣的形狀才變回人形';if(painting||!run)$('hint').hidden=true;
+  $('hint').textContent=painting?'':rb&&!s&&!h?'你被拍到了，可以轉動畫面看大家躲在哪':h&&rb&&!my.st?''+(touchy?'左下圓盤移動':'WASD 移動')+'；可以「貼牆」，躲好後按「塗色」，停住不動臉就會藏起來':h&&pm?(ph==='hide'&&p.rl>0?''+(touchy?'左下圓盤移動':'WASD 移動')+'；不喜歡這個造型可以按「骰造型」':''+(touchy?'左下圓盤移動':'WASD 移動')+'，按「轉向」換方向；停住別動'):my.st?''+(touchy?'左下圓盤':'WASD')+'：在牆上滑動':my.sh===5||seeker()?''+(touchy?'左下圓盤移動，其他地方拖曳看四周':'WASD 移動，拖曳看四周')+'':'會維持這個造型；再按一次同樣的形狀才變回人形';if(painting||!run)$('hint').hidden=true;
+  $('hud').classList.toggle('tc',touchy);$('joy').hidden=!touchy||painting||!run||!(s||h)||!$('blind').hidden;if($('joy').hidden&&joyId!==null)joyOff();
   $('over').hidden=ph!=='over';if(ph==='over')over();else $('over').dataset.k='';ui2();
 }
 let lastSec=-1;
