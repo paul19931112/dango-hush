@@ -130,7 +130,7 @@ details{margin-top:8px}summary{font-weight:800;padding:8px 0}details ul{margin:0
   <div id="over" hidden></div>
   <div id="feed"></div>
 </div>
-<div id="home" class="screen"><a id="hall" href="https://paul19931112.github.io/game-lobby/"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M12.5 3.5L6 10l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>遊戲大廳</a><small id="ver" style="position:absolute;right:calc(env(safe-area-inset-right) + 8px);bottom:4px;font-size:12px;opacity:.75;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none">v1.1</small><div class="card">
+<div id="home" class="screen"><a id="hall" href="https://paul19931112.github.io/game-lobby/"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M12.5 3.5L6 10l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>遊戲大廳</a><small id="ver" style="position:absolute;right:calc(env(safe-area-inset-right) + 8px);bottom:4px;font-size:12px;opacity:.75;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none">v1.2</small><div class="card">
   <h1>糰子隱身術</h1><p class="sub">把自己塗成牆壁，躲過大湯勺。2–8 人連線。</p>
   <label for="name" style="font-size:14px;font-weight:800">你的名稱（會記住，所有遊戲共用）</label><input type="text" id="name" maxlength="8" placeholder="輸入名稱" autocomplete="off">
   <div id="rooms" style="margin-top:12px"></div>
@@ -293,7 +293,7 @@ Net.Mqtt=Mqtt;Net.BROKERS=BROKERS;window.Net=Net;
 (function(){
 'use strict';
 const TOP='paulplay1/rooms/',AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',BASE='https://paul19931112.github.io/';
-const GAMES={fair:['夜市派對','night-fair','#a8449a'],snow:['雪球大戰','snow-battle','#3a82c8'],racer:['夜市賽車','night-racer','#d8642a'],dango:['糰子隱身術','dango-hush','#3f9a62'],drop:['空降大亂鬥','sky-drop','#5a6ad0'],bomb:['爆破街區','boom-block','#c8503c']};
+const GAMES={fair:['夜市派對','night-fair','#a8449a'],snow:['雪球大戰','snow-battle','#3a82c8'],racer:['夜市賽車','night-racer','#d8642a'],dango:['糰子隱身術','dango-hush','#3f9a62'],drop:['空降大亂鬥','sky-drop','#5a6ad0'],bomb:['爆破街區','boom-block','#c8503c'],guard:['夜市守衛戰','night-guard','#8a5ad0']};
 const get=k=>{try{return localStorage.getItem(k)||'';}catch(e){return'';}},put=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const last=()=>{try{return sessionStorage.getItem('pg_last');}catch(e){return'';}},keep=c=>{try{sessionStorage.setItem('pg_last',c);}catch(e){}};
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
